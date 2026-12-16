@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Simple Application</title>
+    <link rel="stylesheet" href="style.css">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+form {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+input {
+    padding: 10px;
+    margin: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: royalblue;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#result {
+    color: green;
+}
+
+</style>
+</head>
+<body>
+
+    <form id="myForm">
+        <h2>Enter your name</h2>
+
+        <input type="text" id="name"
+               placeholder="Enter name" required>
+
+        <button type="submit">Submit</button>
+
+        <p id="result"></p>
+    </form>
+    <script>
+
+	    const form = document.getElementById("myForm");
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const result = document.getElementById("result");
+
+    try {
+        const response = await fetch(
+            "http://localhost:5000/submit",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ name })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error("Request failed");
+        }
+
+        result.innerText = data.message;
+
+    } catch (error) {
+        result.innerText = "Request failed!";
+    }
+});
+
+    </script>
+</body>
+</html>
