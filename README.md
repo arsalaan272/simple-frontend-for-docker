@@ -1,4 +1,4 @@
 # Containarization of the application (Frontend-Backend)
 
-## **Brief"":
+## **Brief**:
 - *We have a backend*.
